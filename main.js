@@ -29,4 +29,10 @@ canvas.addEventListener("mousemove", (e) => {
     })
 })
 
-canvas.addEventListener("mouseleave", () => worker.postMessage({ x: -1000, y: -1000 }));
+canvas.addEventListener("mouseleave", () => worker.postMessage({ mouseX: -1000, mouseY: -1000 }));
+
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js")
+        .then(reg => console.log("Service worker registered", reg))
+        .catch(err => console.error("Service worker registration failed", err));
+}
